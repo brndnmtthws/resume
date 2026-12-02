@@ -1,19 +1,27 @@
 # Brenden Matthews | Résumé
 
-[View the PDF](resume.pdf). The source is [resume.tex](resume.tex).
+[View the PDF](resume.pdf). The [LaTeX source](resume.tex) uses a
+[modified res class](resume.cls) and a [portrait](myface.jpg). If you use
+this résumé as a template, replace the portrait with your own.
 
 ## Build
 
-Use a TeX distribution with LuaLaTeX, such as [MacTeX](https://www.tug.org/mactex/) or TeX Live. On Debian or Ubuntu:
+Use LuaLaTeX from TeX Live or MacTeX. With TeX Live's package manager,
+the source requires these packages and their dependencies:
 
 ```sh
-sudo apt-get install texlive-luatex texlive-latex-extra lmodern
+tlmgr install hyperref pgf enumitem fontawesome5 microtype fancyhdr
 ```
 
-Run `just build` or compile directly:
+Run the included [just](https://github.com/casey/just) recipe from the
+repository root:
+
+```sh
+just build
+```
+
+The same recipe can be run directly:
 
 ```sh
 lualatex --interaction=nonstopmode --halt-on-error resume.tex
 ```
-
-The original template class and photo are retained in the repository but are not required to build the current résumé.

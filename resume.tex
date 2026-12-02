@@ -1,202 +1,133 @@
-\documentclass[margin,line]{resume}
-\usepackage[hidelinks]{hyperref}
-\usepackage{tikz}
-\usepackage{enumitem}
-\usepackage{fontawesome5}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.70in,headheight=13pt,footskip=25pt]{geometry}
+\usepackage{lmodern}
 \usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
 \usepackage{fancyhdr}
-\renewcommand{\sectionfont}{\bfseries}
-\setlist[itemize]{leftmargin=1.25em,itemsep=1.5pt,topsep=0pt}
-\setlength{\textheight}{9.7in}
-\hyphenpenalty=10000
-\exhyphenpenalty=10000
-\emergencystretch=3em
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{heading}{HTML}{172D40}
+\definecolor{secondary}{HTML}{374957}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.15em,itemsep=2pt,topsep=3pt,parsep=0pt,partopsep=0pt}
+\emergencystretch=2em
+\hypersetup{
+  pdftitle={Brenden Matthews - Engineering Leadership Resume},
+  pdfauthor={Brenden Matthews},
+  pdfsubject={Engineering leadership in distributed systems and infrastructure},
+  pdfkeywords={Engineering leadership, platform engineering, distributed systems, infrastructure, Rust}
+}
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyheadoffset[L]{\hoffset}
-\fancyhead[L]{\footnotesize\textsc{Brenden Matthews}}
-\fancyhead[R]{\footnotesize\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\setlength{\headheight}{14pt}
+\fancyfoot[L]{\small\color{secondary}Brenden Matthews}
+\fancyfoot[R]{\small\color{secondary}\thepage}
+\renewcommand{\headrulewidth}{0pt}
 
-\newcommand{\company}[1]{\textbf{#1}}
-\newcommand{\jobdates}[1]{\textit{#1}}
-\newcommand{\jobtitle}[1]{\textit{#1}}
-
-\hypersetup{
-  pdftitle={Brenden Matthews - Resume},
-  pdfauthor={Brenden Matthews},
-  pdfsubject={Software engineering resume},
-  pdfkeywords={Rust, distributed systems, AI tooling, machine learning, full-stack systems, software engineering}
+\newcommand{\ressection}[1]{%
+  \par\addvspace{10pt}%
+  {\large\bfseries\color{heading}#1}\par\vspace{3pt}%
+  {\color{heading}\hrule height 0.45pt}\vspace{5pt}%
+}
+\newcommand{\role}[3]{%
+  \par\addvspace{7pt}%
+  \textbf{#1}\hfill\textcolor{secondary}{#2}\par
+  \textit{#3}\par
 }
 
 \begin{document}
-\thispagestyle{empty}
-\begin{tikzpicture}[baseline={(0,-0.3cm)}]
-\clip (0,0) circle (0.875cm) ;
-\node[anchor=center] at (0,0) {\includegraphics[width=1.75cm]{myface}};
-\end{tikzpicture} \name{\Large Brenden Matthews}
-\begin{resume}
-
-\section{Contact \& Sample Works}
-
-\begin{tabular}{@{}l|l@{}}
- \href{mailto:brenden@brndn.io}{\faEnvelope\ brenden@brndn.io} & \href{https://linkedin.com/in/brndnmtthws}{\faLinkedin\ linkedin.com/in/brndnmtthws} \\
- \href{https://brndn.io}{\faBlog\ brndn.io} & \href{https://github.com/brndnmtthws}{\faGithub\ github.com/brndnmtthws}
-\end{tabular}
-
-\section{Professional Summary}
-
-Software engineer who builds products from scratch and owns the systems that run them. Currently building full-stack financial systems at Ellipsis Labs. Previously built data platforms at Airbnb and Citadel and deployment infrastructure at Braze. Author of two Rust books and creator of open-source projects with more than 10,000 combined GitHub stars.
-
+{\LARGE\bfseries\color{heading}Brenden Matthews}\par
+\vspace{3pt}
+{\large\bfseries Engineering Leader}\par
+\vspace{2pt}
+{\color{secondary}Distributed Systems, Infrastructure \& Rust}\par
 \vspace{4pt}
+New York, NY
+\enspace\textbar\enspace \href{mailto:brenden@brndn.io}{brenden@brndn.io}
+\enspace\textbar\enspace \href{https://www.linkedin.com/in/brndnmtthws/}{LinkedIn}
+\enspace\textbar\enspace \href{https://github.com/brndnmtthws}{GitHub}
+\enspace\textbar\enspace \href{https://brndn.io}{brndn.io}\par
 
-\section{Technical\\Skills}
+\ressection{Summary}
+Hands-on engineering leader focused on distributed systems and platform infrastructure. Led cross-stack work on trading infrastructure at Ellipsis Labs and built Mesosphere's first sales engineering function, including hiring and customer deployments. Author of two Rust books and maintainer of open-source projects with more than 10,000 combined GitHub stars.
 
-\begin{itemize}[partopsep=0mm]
-    \item \textbf{Languages}: Rust, C, C++, Python, JavaScript, TypeScript, Clojure, Go, Java, Scala, Ruby, Bash
-    \item \textbf{Systems \& Infrastructure}: Distributed systems, Kubernetes, Docker, Terraform, Helm, AWS, CI/CD, observability
-    \item \textbf{Data Systems}: Kafka, PostgreSQL, Redis, Snowflake, Spark, Hadoop, Presto/Athena, Cassandra
-\end{itemize}
+\ressection{Experience}
 
-\vspace{4pt}
-
-\section{ML \& AI\\Developer Tools}
-
-\begin{itemize}[partopsep=0mm]
-    \item \href{https://github.com/can1357/oh-my-pi}{\textbf{oh-my-pi}}: Shipped merged contributions to an open-source LLM coding agent, restoring interrupted turns after manual compaction (\href{https://github.com/can1357/oh-my-pi/pull/11873}{PR \#11873}) and fixing cross-provider reasoning serialization (\href{https://github.com/can1357/oh-my-pi/pull/11791}{PR \#11791}).
-    \item \href{https://github.com/brndnmtthws/hessboost}{\textbf{HessBoost}}: Maintain a deterministic Rust gradient-boosting library with Python bindings. Implemented import and export so users can move supported tree models between HessBoost and XGBoost without retraining.
-\end{itemize}
-
-\vspace{4pt}
-
-\section{Professional Experience}
-
-\filbreak
-\company{Ellipsis Labs} \hfill \jobdates{2025 - Present}\\
-\jobtitle{Software Engineer, New York, NY}
-
+\role{Ellipsis Labs}{2025--2026}{Software Engineer, New York, NY}
 \begin{itemize}
-    \item Own end-to-end systems across Rust backend services and frontend, defining cross-stack contracts that reduce complexity and improve predictability.
-    \item Designed and implemented the platform's authentication stack and protocol across backend and frontend.
-    \item Reworked market-data caching and charting infrastructure for correctness, performance, and maintainability.
-    \item Harden frontend state management, data loading, error handling, and production edge cases; improve CI, testing, observability, and deployment tooling.
+  \item Owned cross-stack projects for the Phoenix trading platform, defining API contracts between Rust services and the trading frontend.
+  \item Designed and implemented authentication across the backend and frontend, including role-based access control.
+  \item Reworked market-data caching and charting to improve correctness and performance.
+  \item Reduced AWS CI costs and improved build, test, and deployment tooling.
 \end{itemize}
 
-\filbreak
-\company{owl.co} \hfill \jobdates{2022 - 2023}\\
-\jobtitle{Software Engineer, New York, NY}
-
+\role{owl.co}{2022--2023}{Software Engineer, New York, NY}
 \begin{itemize}
-    \item Built and maintained core product systems using Clojure and AWS.
-    \item Simplified deployment and application architecture while improving reliability and test coverage.
-    \item Mentored engineers and helped establish more consistent development and code-review practices.
+  \item Simplified deployment and application architecture for core Clojure services on AWS, improving reliability and test coverage.
+  \item Mentored engineers and helped establish consistent development and code-review practices.
 \end{itemize}
 
-\filbreak
-\company{Self-employed} \hfill \jobdates{2019 - 2023}\\
-\jobtitle{Independent Founder and Software Engineer}
-
-Built and launched several independent software products, including Fuudi, blogmail, YourHome.AI, and Umpyre. Owned 0-to-1 product engineering, infrastructure, customer discovery, and early go-to-market work.
-
-\newpage
-\vspace*{7pt}
-
-\company{Braze} \hfill \jobdates{2018 - 2019}\\
-\jobtitle{Software Engineer, New York, NY}
-
+\role{Self-employed}{2019--2023}{Independent Founder and Software Engineer}
 \begin{itemize}
-    \item Migrated deployment infrastructure to Kubernetes using Helm and Terraform.
-    \item Built CI/CD and observability systems for production services.
-    \item Mentored engineers in Kubernetes, infrastructure automation, and production deployment practices.
+  \item Built and launched Fuudi, blogmail, YourHome.AI, and Umpyre. Owned product engineering, infrastructure, customer discovery, and early go-to-market work.
 \end{itemize}
 
-\filbreak
-\company{Citadel} \hfill \jobdates{2017 - 2018}\\
-\jobtitle{Software Engineer, New York, NY}
-
+\role{Braze}{2018--2019}{Software Engineer, New York, NY}
 \begin{itemize}
-    \item Built hybrid-cloud data infrastructure spanning on-premises and cloud environments.
-    \item Migrated data workloads to PostgreSQL and improved query performance.
-    \item Built and supported infrastructure for large-scale data science and machine learning workloads using Spark and Snowflake.
+  \item Migrated deployment infrastructure to Kubernetes with Helm and Terraform, built CI/CD and observability tooling, and mentored engineers on production deployments.
 \end{itemize}
 
-\filbreak
-\company{D2iQ (formerly Mesosphere)} \hfill \jobdates{2015 - 2017}\\
-\jobtitle{Early Engineer / Sales Engineering Lead, San Francisco, CA}
-
-Involved with Mesosphere from its earliest stages, including fundraising, product development, and go-to-market, before formally joining full-time.
-
+\role{Citadel}{2017--2018}{Software Engineer, New York, NY}
 \begin{itemize}
-    \item Worked across engineering, product, and sales to translate customer requirements into product direction and technical solutions.
-    \item Made substantial contributions to Apache Mesos and built major parts of the commercial platform around Mesos, Marathon, and Chronos, playing a central role in turning an open-source infrastructure project into an enterprise software business.
-    \item Built the company's initial sales engineering function, including hiring, technical sales, customer architecture, and production implementation.
-    \item Worked directly with technical customers worldwide to evaluate, deploy, and operate Mesosphere's distributed systems platform in production.
+  \item Built hybrid-cloud data infrastructure for data science and ML workloads using Spark and Snowflake. Migrated workloads to PostgreSQL and improved query performance.
 \end{itemize}
 
-\filbreak
-\company{Airbnb} \hfill \jobdates{2013 - 2015}\\
-\jobtitle{Software Engineer, Data Infrastructure, San Francisco, CA}
-
+\role{D2iQ (formerly Mesosphere)}{2015--2017}{Early Engineer / Sales Engineering Lead, San Francisco, CA}
 \begin{itemize}
-    \item Contributed to the early development and internal adoption of Apache Airflow and Apache Superset.
-    \item Built automated data validation systems that substantially reduced pipeline failures.
-    \item Improved analytical query performance by redesigning storage and retrieval systems.
-    \item Built large-scale data processing systems using Spark, Hadoop, and Mesos.
+  \item Built the initial sales engineering function, including hiring, technical sales, customer architecture, and production implementations.
+  \item Shaped product direction with engineering, product, and sales. Contributed to Apache Mesos and built parts of the commercial platform around Mesos, Marathon, and Chronos.
 \end{itemize}
 
 \newpage
-\vspace*{7pt}
 
-\company{Newfield Wireless (now NETSCOUT)} \hfill \jobdates{2009 - 2012}\\
-\jobtitle{Software Engineer, Berkeley, CA}
+\ressection{Earlier Experience}
 
+\role{Airbnb}{2013--2015}{Software Engineer, Data Infrastructure, San Francisco, CA}
 \begin{itemize}
-    \item Built real-time 3GPP LTE network capture and parsing systems.
-    \item Designed a custom database and query language for analyzing streaming telecommunications records.
-    \item Built high-performance data-processing and communications libraries in C++ and Python.
+  \item Contributed to early development and internal adoption of Apache Airflow and Apache Superset. Built automated validation to reduce pipeline failures.
+  \item Improved analytical query performance by redesigning storage and retrieval. Built data-processing systems with Spark, Hadoop, and Mesos.
 \end{itemize}
 
-\filbreak
-\company{Real Time Measurements} \hfill \jobdates{2003 - 2009}\\
-\jobtitle{Software Engineer, Calgary, AB}
-
+\role{Newfield Wireless (now NETSCOUT)}{2009--2012}{Software Engineer, Berkeley, CA}
 \begin{itemize}
-    \item Built desktop applications, web services, and embedded software for industrial measurement and instrumentation systems.
-    \item Managed servers and automated internal infrastructure, deployments, and operational tasks.
+  \item Built real-time LTE capture and parsing systems and designed a database and query language for streaming telecom records. Developed C++ and Python processing libraries.
 \end{itemize}
 
-\vspace{8pt}
-
-\section{Open Source Contributions}
-
-\begin{itemize}[partopsep=0mm]
-    \item Member of the Apache Software Foundation and former Apache Mesos PMC member; contributor to Apache Airflow, Kafka, Mesos, Spark, Superset, and other projects.
-    \item Creator and maintainer of \href{https://github.com/brndnmtthws/conky/}{\textbf{Conky}}, \href{https://github.com/brndnmtthws/thetagang/}{\textbf{ThetaGang}}, and \href{https://github.com/brndnmtthws/dryoc/}{\textbf{dryoc}}, with more than 10,000 combined GitHub stars.
+\role{Real Time Measurements}{2003--2009}{Software Engineer, Calgary, AB}
+\begin{itemize}
+  \item Built desktop, web, and embedded software for industrial instrumentation. Automated internal deployments and operations.
 \end{itemize}
 
-\vspace{8pt}
-
-\section{Published Works}
-
-\begin{itemize}[partopsep=0mm]
-    \item \href{https://www.manning.com/books/code-like-a-pro-in-rust}{\textit{Code Like a Pro in Rust}}, Manning, February 2024 \hfill ISBN 9781617299643
-    \item \href{https://www.manning.com/books/idiomatic-rust}{\textit{Idiomatic Rust: Code like a Rustacean}}, Manning, August 2024 \hfill ISBN 9781633437463
+\ressection{Open Source and Technical Community}
+\begin{itemize}
+  \item Creator and maintainer of \href{https://github.com/brndnmtthws/conky}{Conky}, \href{https://github.com/brndnmtthws/thetagang}{ThetaGang}, and \href{https://github.com/brndnmtthws/dryoc}{dryoc}. Apache Software Foundation member and former Apache Mesos PMC member.
+  \item Maintain \href{https://github.com/brndnmtthws/hessboost}{HessBoost}, a deterministic Rust gradient-boosting library with Python bindings. Built XGBoost model import and export so users can migrate supported models without retraining.
+  \item Contributed to \href{https://github.com/can1357/oh-my-pi}{oh-my-pi}, an open-source coding agent: restored interrupted turns after compaction (\href{https://github.com/can1357/oh-my-pi/pull/11873}{PR \#11873}) and fixed cross-provider reasoning serialization (\href{https://github.com/can1357/oh-my-pi/pull/11791}{PR \#11791}).
+  \item Spoke at QCon, All Things Open, LinuxCon, ContainerCon, and MesosCon.
 \end{itemize}
 
-\vspace{8pt}
-
-\section{Public\\Speaking}
-
-\begin{itemize}[partopsep=0mm]
-    \item Speaker at All Things Open, QCon, LinuxCon, ContainerCon, MesosCon, and private technical events.
+\ressection{Books}
+\begin{itemize}
+  \item \href{https://www.manning.com/books/code-like-a-pro-in-rust}{\textit{Code Like a Pro in Rust}}, Manning, 2024
+  \item \href{https://www.manning.com/books/idiomatic-rust}{\textit{Idiomatic Rust: Code like a Rustacean}}, Manning, 2024
 \end{itemize}
 
-\end{resume}
-
-\vspace*{\fill}
-
-\textit{The source for this resume is available at \href{https://github.com/brndnmtthws/resume}{github.com/brndnmtthws/resume}.}
+\ressection{Technical Skills}
+\textbf{Languages:} Rust, C, C++, Python, TypeScript, JavaScript, Clojure, Go.\par
+\textbf{Infrastructure:} Distributed systems, AWS, Kubernetes, Docker, Terraform, Helm, CI/CD, observability.\par
+\textbf{Data systems:} PostgreSQL, Kafka, Redis, Spark, Snowflake, Hadoop, Presto/Athena.
 
 \end{document}
